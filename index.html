@@ -399,7 +399,9 @@ th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;le
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const MODE='action';
+// 'geo' when the address says so (geo.html, ?geo, #geo) — meter readers get
+// the geo-tagging-only view; every existing Field Desk link stays 'action'.
+const MODE=/geo/i.test(location.pathname+location.search+location.hash)?'geo':'action';
 (function applyMode(){
   if(MODE==='geo'){
     ['actionCard','backBar','upCard','prgCard','abCard','tab-lists','view-lists','stPaid','stProm','stDisp','staffCard'].forEach(id=>{ const el=$(id); if(!el) return; (el.classList.contains('stat')||el.closest('.stat')? (el.closest('.stat')||el) : el).hidden=true; });
